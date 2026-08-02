@@ -302,6 +302,302 @@ openssl s_client -connect localhost:30001
 
 📖 Referencia: https://en.wikipedia.org/wiki/Transport_Layer_Security · https://www.feistyduck.com/library/openssl-cookbook/online/testing-with-openssl/index.html
 </details>
+<details>
+<summary><strong>Nivel 16 → 17</strong></summary>
+
+**Objetivo:** encontrar el único puerto que ofrece un servicio SSL/TLS válido entre el rango `31000-32000`. Al autenticarse correctamente, el servicio devuelve una llave SSH privada para acceder al siguiente nivel.
+
+```bash
+nmap -p 31000-32000 localhost
+openssl s_client -ign_eof --connect localhost:31790
+```
+
+El servidor devuelve una llave SSH privada. Guardarla en un archivo local, asignarle permisos adecuados y utilizarla para iniciar sesión como `bandit17`.
+
+```bash
+nano bandit16.key.private
+chmod 600 bandit16.key.private
+ssh -i bandit16.key.private bandit17@bandit.labs.overthewire.org -p 2220
+cat /etc/bandit_pass/bandit17
+```
+
+📖 Referencia: https://nmap.org/ · https://www.openssl.org/docs/manmaster/man1/openssl-s_client.html
+
+</details>
+
+<details>
+<summary><strong>Nivel 17 → 18</strong></summary>
+
+**Objetivo:** comparar dos archivos y encontrar la única línea diferente, que corresponde a la contraseña del siguiente nivel.
+
+```bash
+diff passwords.old passwords.new
+```
+
+📖 Referencia: https://man7.org/linux/man-pages/man1/diff.1.html
+
+</details>
+
+<details>
+<summary><strong>Nivel 18 → 19</strong></summary>
+
+**Objetivo:** el archivo `.bashrc` cierra automáticamente la sesión al iniciar. Para evitarlo, se inicia una shell sin cargar la configuración del usuario.
+
+```bash
+ssh bandit18@bandit.labs.overthewire.org -p 2220 "bash --norc"
+cat readme
+```
+
+📖 Referencia: https://www.gnu.org/software/bash/manual/bash.html
+
+</details>
+
+<details>
+<summary><strong>Nivel 19 → 20</strong></summary>
+
+**Objetivo:** utilizar el programa con permisos especiales `bandit20-do` para ejecutar comandos como el usuario `bandit20`.
+
+```bash
+./bandit20-do id
+./bandit20-do cat /etc/bandit_pass/bandit20
+```
+
+📖 Referencia: https://en.wikipedia.org/wiki/Setuid
+
+</details>
+
+<details>
+<summary><strong>Nivel 20 → 21</strong></summary>
+
+**Objetivo:** el programa `suconnect` envía la contraseña al conectarse a un puerto TCP donde exista un servicio escuchando.
+
+En la primera terminal iniciar un servidor con Netcat:
+
+```bash
+echo -n '4pIjcunZ0fK2vmp3IwfG8Vf7VhxD6pOA' | nc -l -p 4455
+```
+
+En una segunda terminal ejecutar:
+
+```bash
+./suconnect 4455
+```
+
+El servicio responde con la contraseña del siguiente nivel.
+
+📖 Referencia: https://en.wikipedia.org/wiki/Netcat
+
+</details>
+
+<details>
+<summary><strong>Nivel 21 → 22</strong></summary>
+
+**Objetivo:** revisar las tareas programadas (cron jobs) para descubrir dónde se almacena la contraseña.
+
+```bash
+ls -l /etc/cron.d/
+cat /usr/bin/cronjob_bandit22.sh
+cat /tmp/t7O6lds9S0RqQh9aMcz6ShpAoZKF7fgv
+```
+
+📖 Referencia: https://en.wikipedia.org/wiki/Cron
+
+</details>
+
+<details>
+<summary><strong>Nivel 22 → 23</strong></summary>
+
+**Objetivo:** analizar otro cron job que genera un nombre de archivo utilizando un hash MD5.
+
+```bash
+ls -l /etc/cron.d/
+cat /etc/cron.d/cronjob_bandit23
+cat /usr/bin/cronjob_bandit23.sh
+echo "I am user bandit23" | md5sum
+cat /tmp/8ca319486bfbbc3663ea0fbe81326349
+```
+
+📖 Referencia: https://en.wikipedia.org/wiki/MD5
+
+</details>
+
+<details>
+<summary><strong>Nivel 23 → 24</strong></summary>
+
+**Objetivo:** crear un script que será ejecutado automáticamente por un cron job con los permisos del usuario `bandit24`.
+
+Crear un directorio temporal y el script:
+
+```bash
+mktemp -d
+cd /tmp/tmp.B3z3Efai49
+nano sc.sh
+chmod 777 sc.sh
+chmod 777 /tmp/tmp.B3z3Efai49
+cp sc.sh /var/spool/bandit24/foo/
+```
+
+Contenido del script:
+
+```bash
+#!/bin/bash
+cat /etc/bandit_pass/bandit24 > /tmp/tmp.B3z3Efai49/password
+```
+
+Esperar aproximadamente un minuto para que Cron ejecute el script y luego leer el resultado.
+
+```bash
+sleep 60
+cat /tmp/tmp.B3z3Efai49/password
+```
+
+📖 Referencia: https://en.wikipedia.org/wiki/Cron
+
+</details>
+
+<details>
+<summary><strong>Nivel 24 → 25</strong></summary>
+
+**Objetivo:** descubrir el PIN correcto (0000–9999) mediante fuerza bruta y enviarlo junto con la contraseña actual al servicio.
+
+Crear el archivo con todas las combinaciones posibles:
+
+```bash
+mktemp -d
+cd /tmp/tmp.vRcbo8ccq2
+nano scb.sh
+```
+
+Contenido del script:
+
+```bash
+#!/bin/bash
+
+for a in {0000..9999}; do
+    echo "hVQMk3lJNsmQ7VF3ubyrNNBom7BOgVXv $a"
+done > passwd.txt
+```
+
+Ejecutar:
+
+```bash
+chmod +x scb.sh
+./scb.sh
+cat passwd.txt | nc localhost 30002
+```
+
+📖 Referencia: https://en.wikipedia.org/wiki/Brute-force_attack
+
+</details>
+
+<details>
+<summary><strong>Nivel 25 → 26</strong></summary>
+
+**Objetivo:** acceder al usuario `bandit26`, cuyo shell impide una sesión interactiva normal.
+
+Inspeccionar la configuración:
+
+```bash
+cat /etc/passwd | grep bandit26
+cat /usr/bin/showtext
+cat bandit26.sshkey
+```
+
+Conectarse utilizando la llave privada:
+
+```bash
+ssh -i bandit26.sshkey bandit26@bandit.labs.overthewire.org -p 2220
+```
+
+> **Nota:** fue necesario reducir el tamaño de la ventana del terminal para que apareciera el editor `more`.
+
+Dentro de `more`:
+
+```text
+v
+:e /etc/bandit_pass/bandit26
+```
+
+Para obtener una shell interactiva:
+
+```vim
+:set shell=/bin/bash
+:shell
+```
+
+Finalmente:
+
+```bash
+./bandit27-do id
+./bandit27-do cat /etc/bandit_pass/bandit27
+```
+
+📖 Referencia: https://linuxcommand.org/lc3_man_pages/more1.html · https://vimhelp.org/
+
+</details>
+
+<details>
+<summary><strong>Nivel 26 → 27</strong></summary>
+
+**Objetivo:** utilizar el binario con privilegios `bandit27-do` para leer la contraseña del siguiente usuario.
+
+```bash
+./bandit27-do id
+./bandit27-do cat /etc/bandit_pass/bandit27
+```
+
+📖 Referencia: https://en.wikipedia.org/wiki/Setuid
+
+</details>
+
+<details>
+<summary><strong>Nivel 27 → 28</strong></summary>
+
+**Objetivo:** clonar un repositorio Git privado y encontrar la contraseña almacenada en el archivo `README`.
+
+```bash
+git clone ssh://bandit27-git@bandit.labs.overthewire.org:2220/home/bandit27-git/repo
+cd repo
+cat README
+```
+
+📖 Referencia: https://git-scm.com/docs/git-clone
+
+</details>
+
+<details>
+<summary><strong>Nivel 28 → 29</strong></summary>
+
+**Objetivo:** revisar el historial del repositorio para recuperar información eliminada en un commit anterior.
+
+```bash
+rm -rf repo
+git clone ssh://bandit28-git@bandit.labs.overthewire.org:2220/home/bandit28-git/repo
+cd repo
+git log
+git show e2e1de5396037bafb23e9bb37c12ebea9b911cfd
+```
+
+📖 Referencia: https://git-scm.com/docs/git-show
+
+</details>
+
+<details>
+<summary><strong>Nivel 29 → 30</strong></summary>
+
+**Objetivo:** explorar las ramas remotas del repositorio para encontrar una contraseña almacenada fuera de la rama principal.
+
+```bash
+rm -rf repo
+git clone ssh://bandit29-git@bandit.labs.overthewire.org:2220/home/bandit29-git/repo
+cd repo
+git branch -r
+git show origin/dev
+```
+
+📖 Referencia: https://git-scm.com/docs/git-branch
+
+</details>
 
 ---
 
