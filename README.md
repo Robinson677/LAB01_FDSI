@@ -52,7 +52,20 @@ ssh banditN@bandit.labs.overthewire.org -p 2220
 | 13 → 14 | ✅ | Login con llave SSH privada | `aaWecNkG4FhxJQxz07uiwzVP6bJiYS65` |
 | 14 → 15 | ✅ | `nc localhost 30000` | `pbLYuZtTg4MgaqfJx8jbA9gKKGqM68A7` |
 | 15 → 16 | ✅ | `openssl s_client -connect localhost:30001` | `kS0Hf0u5HiXFwKMKFqXvPdOTNGGa0X8V` |
-| 16 en adelante | 🔄 | A cargo de mi compañero de equipo | Pendiente |
+| 16 → 17 | ✅ | `ssh -i bandit16.key.private bandit17@bandit.labs.overthewire.org -p 2220` | `pWXMAZoxGC8JmDMfmT5MGEsobMM3vnj2` |
+| 17 → 18 | ✅ | `diff passwords.old passwords.new` | `OQxXZjELndr90zuhOTDYBEomI0SZITXI` |
+| 18 → 19 | ✅ | `cat readme` | `KpsOfPkcP7i1FlIExk2QEjyt6dw8dxZI` |
+| 19 → 20 | ✅ | `ssh bandit20@bandit.labs.overthewire.org -p 2220` | `4pIjcunZ0fK2vmp3IwfG8Vf7VhxD6pOA` |
+| 20 → 21 | ✅ | `echo -n '4pIjcunZ0fK2vmp3IwfG8Vf7VhxD6pOA' \| nc -l -p 4455` | `bW9kBv5WC3P4yoDyf12LSdGuNz5ka6hY` |
+| 21 → 22 | ✅ | `cat /usr/bin/cronjob_bandit22.sh` | `RYVux2rHEm9tiXHmLFzuR7Vhx6AZQMEz` |
+| 22 → 23 | ✅ | `echo "I am user bandit23" \| md5sum` | `gKXDTAXnIz3OBxiPjRZ2uqutUlPZrBsw` |
+| 23 → 24 | ✅ | `cat /tmp/tmp.B3z3Efai49/password` | `hVQMk3lJNsmQ7VF3ubyrNNBom7BOgVXv` |
+| 24 → 25 | ✅ | `cat passwd.txt \| nc localhost 30002` | `SoHfqMOEqIX2IYKVciZxvgpR9a2Djx4P` |
+| 25 → 26 | ✅ | `ssh -i bandit26.sshkey bandit26@bandit.labs.overthewire.org -p 2220` | `jHdv2ELQhT22BkprMNDjybZDAkw1zeBJ` |
+| 26 → 27 | ✅ | `./bandit27-do cat /etc/bandit_pass/bandit27` | `STJLJBRRphMxKB392CT4iOr5CbzPU9ER` |
+| 27 → 28 | ✅ | `git clone ssh://bandit27-git@bandit.labs.overthewire.org:2220/home/bandit27-git/repo` | `y8Yd2ssKcpHpud7UvOSOxwamRMzIGIeQ` |
+| 28 → 29 | ✅ | `git clone ssh://bandit28-git@bandit.labs.overthewire.org:2220/home/bandit28-git/repo` | `Em7eGtqaMySwNFjCpwzzHhLhospOcdt0` |
+| 29 → 30 | ✅ | `git clone ssh://bandit29-git@bandit.labs.overthewire.org:2220/home/bandit29-git/repo` | `jq9Dfg2rXsfYsWMgFuKlXhphjdH7USgX` |
 
 ---
 
