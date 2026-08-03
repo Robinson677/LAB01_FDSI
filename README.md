@@ -1,14 +1,16 @@
-# 🐧 OverTheWire Bandit — Progreso
+# 🐧 OverTheWire Bandit: Progreso
 
 ![Bandit](https://img.shields.io/badge/OverTheWire-Bandit-2e7d32?style=for-the-badge&logo=linux&logoColor=white)
-![Nivel actual](https://img.shields.io/badge/Nivel_actual-16-blue?style=for-the-badge)
-![Niveles completados](https://img.shields.io/badge/Completados-16%2Fmuchos-success?style=for-the-badge)
 
-Este repositorio documenta mi avance resolviendo el wargame **Bandit** de OverTheWire, un entorno de práctica para aprender comandos básicos de Linux y conceptos de seguridad en sistemas.
+Este repositorio documenta el avance resolviendo el wargame **Bandit** de OverTheWire, un entorno de práctica para aprender comandos básicos de Linux y conceptos de seguridad en sistemas.
 
 🔗 Sitio oficial: https://overthewire.org/wargames/bandit/
 
-> A partir del nivel 16 continúa mi compañero de equipo con el resto de niveles.
+---
+
+👨‍💻 Developers
+- 👨‍💻 Oscar Andrés Sanchez 
+- 👨‍💻 Robinson Steven Nuñez
 
 ---
 
@@ -17,7 +19,6 @@ Este repositorio documenta mi avance resolviendo el wargame **Bandit** de OverTh
 - [Cómo funciona Bandit](#-cómo-funciona-bandit)
 - [Progreso por nivel](#-progreso-por-nivel)
 - [Detalle de cada nivel](#-detalle-de-cada-nivel)
-- [Cómo continuar](#-cómo-continuar)
 - [Recursos](#-recursos)
 
 ---
@@ -74,141 +75,177 @@ ssh banditN@bandit.labs.overthewire.org -p 2220
 <details>
 <summary><strong>Nivel 0 → 1</strong></summary>
 
-**Objetivo:** leer un archivo llamado `readme` ubicado en el directorio home.
+**🎯 Objetivo**
+
+Leer un archivo llamado `readme` ubicado en el directorio home.
 
 ```bash
 ls -la
 cat ./readme
 ```
+
 </details>
 
 <details>
 <summary><strong>Nivel 1 → 2</strong></summary>
 
-**Objetivo:** leer un archivo cuyo nombre es un solo guion `-`, lo que obliga a usar una ruta explícita para que la terminal no lo interprete como una opción.
+**🎯 Objetivo**
+
+Leer un archivo cuyo nombre es un solo guion `-`, lo que obliga a usar una ruta explícita para que la terminal no lo interprete como una opción.
 
 ```bash
 cat ./-
 ```
+
 </details>
 
 <details>
 <summary><strong>Nivel 2 → 3</strong></summary>
 
-**Objetivo:** leer un archivo cuyo nombre contiene espacios.
+**🎯 Objetivo**
+
+Leer un archivo cuyo nombre contiene espacios.
 
 ```bash
 cat "./nombre con espacios"
 ```
+
 </details>
 
 <details>
 <summary><strong>Nivel 3 → 4</strong></summary>
 
-**Objetivo:** encontrar un archivo oculto dentro del directorio `inhere`.
+**🎯 Objetivo**
+
+Encontrar un archivo oculto dentro del directorio `inhere`.
 
 ```bash
 ls -la inhere/
 cat inhere/.archivo_oculto
 ```
+
 </details>
 
 <details>
 <summary><strong>Nivel 4 → 5</strong></summary>
 
-**Objetivo:** entre varios archivos, identificar el único que es texto legible por humanos.
+**🎯 Objetivo**
+
+Entre varios archivos, identificar el único que es texto legible por humanos.
 
 ```bash
 file ./*
 cat ./archivo_correcto
 ```
+
 </details>
 
 <details>
 <summary><strong>Nivel 5 → 6</strong></summary>
 
-**Objetivo:** encontrar un archivo con un tamaño exacto y que no sea ejecutable, entre muchos directorios anidados.
+**🎯 Objetivo**
+
+Encontrar un archivo con un tamaño exacto y que no sea ejecutable, entre muchos directorios anidados.
 
 ```bash
 find inhere/ -type f -size 1033c ! -executable
 ```
+
 </details>
 
 <details>
 <summary><strong>Nivel 6 → 7</strong></summary>
 
-**Objetivo:** buscar en todo el sistema un archivo según su dueño, grupo y tamaño.
+**🎯 Objetivo**
+
+Buscar en todo el sistema un archivo según su dueño, grupo y tamaño.
 
 ```bash
 find / -user bandit7 -group bandit6 -size 33c 2>/dev/null
 ```
+
 </details>
 
 <details>
 <summary><strong>Nivel 7 → 8</strong></summary>
 
-**Objetivo:** dentro de un archivo con muchas líneas, buscar la que está junto a la palabra clave `millionth`.
+**🎯 Objetivo**
+
+Dentro de un archivo con muchas líneas, buscar la que está junto a la palabra clave `millionth`.
 
 ```bash
 grep "millionth" data.txt
 ```
+
 </details>
 
 <details>
 <summary><strong>Nivel 8 → 9</strong></summary>
 
-**Objetivo:** el archivo `data.txt` tiene muchas líneas repetidas, salvo una que aparece una sola vez. Esa es la contraseña.
+**🎯 Objetivo**
+
+El archivo `data.txt` tiene muchas líneas repetidas, salvo una que aparece una sola vez. Esa es la contraseña.
 
 ```bash
 sort data.txt | uniq -u
 ```
 
-📖 Referencia: https://ryanstutorials.net/linuxtutorial/piping.php
+📖 **Referencia:** https://ryanstutorials.net/linuxtutorial/piping.php
+
 </details>
 
 <details>
 <summary><strong>Nivel 9 → 10</strong></summary>
 
-**Objetivo:** `data.txt` mezcla datos binarios con texto legible. Hay que extraer las cadenas imprimibles y filtrar la que está precedida por varios signos `=`.
+**🎯 Objetivo**
+
+El archivo `data.txt` mezcla datos binarios con texto legible. Hay que extraer las cadenas imprimibles y filtrar la que está precedida por varios signos `=`.
 
 ```bash
 strings data.txt
 strings data.txt | grep '=='
 ```
 
-📖 Referencia: https://en.wikipedia.org/wiki/ROT13 *(hex dump, ver nivel 12)*
 </details>
 
 <details>
 <summary><strong>Nivel 10 → 11</strong></summary>
 
-**Objetivo:** `data.txt` contiene datos codificados en base64. Hay que decodificarlos para obtener el texto original.
+**🎯 Objetivo**
+
+El archivo `data.txt` contiene datos codificados en base64. Hay que decodificarlos para obtener el texto original.
 
 ```bash
 cat data.txt
 base64 -d data.txt
 ```
 
-📖 Referencia: https://en.wikipedia.org/wiki/Base64
+📖 **Referencia:** https://en.wikipedia.org/wiki/Base64
+
 </details>
 
 <details>
 <summary><strong>Nivel 11 → 12</strong></summary>
 
-**Objetivo:** `data.txt` contiene texto cifrado con ROT13, cada letra rotada 13 posiciones en el alfabeto.
+**🎯 Objetivo**
+
+El archivo `data.txt` contiene texto cifrado con ROT13, cada letra rotada 13 posiciones en el alfabeto.
 
 ```bash
 cat data.txt
 cat data.txt | tr 'A-Za-z' 'N-ZA-Mn-za-m'
 ```
 
-📖 Referencia: https://en.wikipedia.org/wiki/ROT13
+📖 **Referencia:** https://en.wikipedia.org/wiki/ROT13
+
 </details>
 
 <details>
 <summary><strong>Nivel 12 → 13</strong></summary>
 
-**Objetivo:** `data.txt` es un hexdump de un archivo comprimido varias veces en cadena (gzip, bzip2, tar). Hay que revertir el hexdump y luego ir descomprimiendo capa por capa, identificando el tipo de archivo en cada paso con `file`.
+**🎯 Objetivo**
+
+El archivo `data.txt` es un hexdump de un archivo comprimido varias veces en cadena (gzip, bzip2, tar). Hay que revertir el hexdump y luego ir descomprimiendo capa por capa, identificando el tipo de archivo en cada paso con `file`.
 
 ```bash
 mktemp -d
@@ -253,15 +290,18 @@ gunzip data8.gz
 file data8
 ```
 
-📖 Referencia: https://en.wikipedia.org/wiki/Hex_dump
+📖 **Referencia:** https://en.wikipedia.org/wiki/Hex_dump
+
 </details>
 
 <details>
 <summary><strong>Nivel 13 → 14</strong></summary>
 
-**Objetivo:** en vez de una contraseña, se entrega una llave SSH privada (`sshkey.private`) para entrar directo como `bandit14`.
+**🎯 Objetivo**
 
-> ⚠️ Este nivel se resolvió desde PowerShell; los demás niveles se resolvieron desde PuTTY.
+En vez de una contraseña, se entrega una llave SSH privada `sshkey.private` para entrar directo como `bandit14`.
+
+Este nivel se resolvió desde PowerShell; los demás niveles se resolvieron desde PuTTY.
 
 ```bash
 ls -la
@@ -269,43 +309,53 @@ file sshkey.private
 cat sshkey.private
 ```
 
-Con el contenido de la llave copiado en un archivo local (`bandit14key.txt`), la conexión se hizo desde la propia máquina hacia el servidor real, evitando el bloqueo de saltos vía `localhost` entre niveles:
+Con el contenido de la llave copiado en un archivo local `bandit14key.txt`, la conexión se hizo desde la propia máquina hacia el servidor real, evitando el bloqueo de saltos vía `localhost` entre niveles.
 
 ```powershell
 ssh -i bandit14key.txt bandit14@bandit.labs.overthewire.org -p 2220
 cat /etc/bandit_pass/bandit14
 ```
 
-📖 Referencia: https://help.ubuntu.com/community/SSH/OpenSSH/Keys · https://help.ubuntu.com/community/SSH/TransferFiles
+📖 **Referencia:** https://help.ubuntu.com/community/SSH/OpenSSH/Keys · https://help.ubuntu.com/community/SSH/TransferFiles
+
 </details>
 
 <details>
 <summary><strong>Nivel 14 → 15</strong></summary>
 
-**Objetivo:** enviar la contraseña actual al puerto 30000 en localhost para recibir la siguiente.
+**🎯 Objetivo**
+
+Enviar la contraseña actual al puerto 30000 en localhost para recibir la siguiente.
 
 ```bash
 nc localhost 30000
 ```
 
-📖 Referencia: https://en.wikipedia.org/wiki/Port_(computer_networking) · https://en.wikipedia.org/wiki/IP_address · https://en.wikipedia.org/wiki/Localhost
+📖 **Referencia:** https://en.wikipedia.org/wiki/Port_(computer_networking) · https://en.wikipedia.org/wiki/IP_address · https://en.wikipedia.org/wiki/Localhost
+
 </details>
 
-<details open>
+<details>
 <summary><strong>Nivel 15 → 16</strong></summary>
 
-**Objetivo:** igual que el nivel anterior, pero el servicio en el puerto 30001 requiere una conexión cifrada con SSL/TLS.
+**🎯 Objetivo**
+
+Igual que el nivel anterior, pero el servicio en el puerto 30001 requiere una conexión cifrada con SSL/TLS.
 
 ```bash
 openssl s_client -connect localhost:30001
 ```
 
-📖 Referencia: https://en.wikipedia.org/wiki/Transport_Layer_Security · https://www.feistyduck.com/library/openssl-cookbook/online/testing-with-openssl/index.html
+📖 **Referencia:** https://en.wikipedia.org/wiki/Transport_Layer_Security · https://www.feistyduck.com/library/openssl-cookbook/online/testing-with-openssl/index.html
+
 </details>
+
 <details>
 <summary><strong>Nivel 16 → 17</strong></summary>
 
-**Objetivo:** encontrar el único puerto que ofrece un servicio SSL/TLS válido entre el rango `31000-32000`. Al autenticarse correctamente, el servicio devuelve una llave SSH privada para acceder al siguiente nivel.
+**🎯 Objetivo**
+
+Encontrar el único puerto que ofrece un servicio SSL/TLS válido entre el rango 31000 y 32000. Al autenticarse correctamente, el servicio devuelve una llave SSH privada para acceder al siguiente nivel.
 
 ```bash
 nmap -p 31000-32000 localhost
@@ -321,63 +371,71 @@ ssh -i bandit16.key.private bandit17@bandit.labs.overthewire.org -p 2220
 cat /etc/bandit_pass/bandit17
 ```
 
-📖 Referencia: https://nmap.org/ · https://www.openssl.org/docs/manmaster/man1/openssl-s_client.html
+📖 **Referencia:** https://nmap.org/ · https://www.openssl.org/docs/manmaster/man1/openssl-s_client.html
 
 </details>
 
 <details>
 <summary><strong>Nivel 17 → 18</strong></summary>
 
-**Objetivo:** comparar dos archivos y encontrar la única línea diferente, que corresponde a la contraseña del siguiente nivel.
+**🎯 Objetivo**
+
+Comparar dos archivos y encontrar la única línea diferente, que corresponde a la contraseña del siguiente nivel.
 
 ```bash
 diff passwords.old passwords.new
 ```
 
-📖 Referencia: https://man7.org/linux/man-pages/man1/diff.1.html
+📖 **Referencia:** https://man7.org/linux/man-pages/man1/diff.1.html
 
 </details>
 
 <details>
 <summary><strong>Nivel 18 → 19</strong></summary>
 
-**Objetivo:** el archivo `.bashrc` cierra automáticamente la sesión al iniciar. Para evitarlo, se inicia una shell sin cargar la configuración del usuario.
+**🎯 Objetivo**
+
+El archivo `.bashrc` cierra automáticamente la sesión al iniciar. Para evitarlo, se inicia una shell sin cargar la configuración del usuario.
 
 ```bash
 ssh bandit18@bandit.labs.overthewire.org -p 2220 "bash --norc"
 cat readme
 ```
 
-📖 Referencia: https://www.gnu.org/software/bash/manual/bash.html
+📖 **Referencia:** https://www.gnu.org/software/bash/manual/bash.html
 
 </details>
 
 <details>
 <summary><strong>Nivel 19 → 20</strong></summary>
 
-**Objetivo:** utilizar el programa con permisos especiales `bandit20-do` para ejecutar comandos como el usuario `bandit20`.
+**🎯 Objetivo**
+
+Utilizar el programa con permisos especiales `bandit20-do` para ejecutar comandos como el usuario `bandit20`.
 
 ```bash
 ./bandit20-do id
 ./bandit20-do cat /etc/bandit_pass/bandit20
 ```
 
-📖 Referencia: https://en.wikipedia.org/wiki/Setuid
+📖 **Referencia:** https://en.wikipedia.org/wiki/Setuid
 
 </details>
 
 <details>
 <summary><strong>Nivel 20 → 21</strong></summary>
 
-**Objetivo:** el programa `suconnect` envía la contraseña al conectarse a un puerto TCP donde exista un servicio escuchando.
+**🎯 Objetivo**
 
-En la primera terminal iniciar un servidor con Netcat:
+El programa `suconnect` envía la contraseña al conectarse a un puerto TCP donde exista un servicio escuchando.
+
+En la primera terminal se inicia un servidor con Netcat.
 
 ```bash
 echo -n '4pIjcunZ0fK2vmp3IwfG8Vf7VhxD6pOA' | nc -l -p 4455
 ```
 
-En una segunda terminal ejecutar:
+En una segunda terminal se ejecuta:
 
 ```bash
 ./suconnect 4455
@@ -385,14 +443,16 @@ En una segunda terminal ejecutar:
 
 El servicio responde con la contraseña del siguiente nivel.
 
-📖 Referencia: https://en.wikipedia.org/wiki/Netcat
+📖 **Referencia:** https://en.wikipedia.org/wiki/Netcat
 
 </details>
 
 <details>
 <summary><strong>Nivel 21 → 22</strong></summary>
 
-**Objetivo:** revisar las tareas programadas (cron jobs) para descubrir dónde se almacena la contraseña.
+**🎯 Objetivo**
+
+Revisar las tareas programadas mediante cron para descubrir dónde se almacena la contraseña.
 
 ```bash
 ls -l /etc/cron.d/
@@ -400,14 +460,16 @@ cat /usr/bin/cronjob_bandit22.sh
 cat /tmp/t7O6lds9S0RqQh9aMcz6ShpAoZKF7fgv
 ```
 
-📖 Referencia: https://en.wikipedia.org/wiki/Cron
+📖 **Referencia:** https://en.wikipedia.org/wiki/Cron
 
 </details>
 
 <details>
 <summary><strong>Nivel 22 → 23</strong></summary>
 
-**Objetivo:** analizar otro cron job que genera un nombre de archivo utilizando un hash MD5.
+**🎯 Objetivo**
+
+Analizar otro cron job que genera un nombre de archivo utilizando un hash MD5.
 
 ```bash
 ls -l /etc/cron.d/
@@ -417,16 +479,18 @@ echo "I am user bandit23" | md5sum
 cat /tmp/8ca319486bfbbc3663ea0fbe81326349
 ```
 
-📖 Referencia: https://en.wikipedia.org/wiki/MD5
+📖 **Referencia:** https://en.wikipedia.org/wiki/MD5
 
 </details>
 
 <details>
 <summary><strong>Nivel 23 → 24</strong></summary>
 
-**Objetivo:** crear un script que será ejecutado automáticamente por un cron job con los permisos del usuario `bandit24`.
+**🎯 Objetivo**
 
-Crear un directorio temporal y el script:
+Crear un script que será ejecutado automáticamente por un cron job con los permisos del usuario `bandit24`.
+
+Se crea un directorio temporal y el script.
 
 ```bash
 mktemp -d
@@ -444,23 +508,25 @@ Contenido del script:
 cat /etc/bandit_pass/bandit24 > /tmp/tmp.B3z3Efai49/password
 ```
 
-Esperar aproximadamente un minuto para que Cron ejecute el script y luego leer el resultado.
+Se espera aproximadamente un minuto para que Cron ejecute el script y luego se lee el resultado.
 
 ```bash
 sleep 60
 cat /tmp/tmp.B3z3Efai49/password
 ```
 
-📖 Referencia: https://en.wikipedia.org/wiki/Cron
+📖 **Referencia:** https://en.wikipedia.org/wiki/Cron
 
 </details>
 
 <details>
 <summary><strong>Nivel 24 → 25</strong></summary>
 
-**Objetivo:** descubrir el PIN correcto (0000–9999) mediante fuerza bruta y enviarlo junto con la contraseña actual al servicio.
+**🎯 Objetivo**
 
-Crear el archivo con todas las combinaciones posibles:
+Descubrir el PIN correcto entre 0000 y 9999 mediante fuerza bruta y enviarlo junto con la contraseña actual al servicio.
+
+Se crea el archivo con todas las combinaciones posibles.
 
 ```bash
 mktemp -d
@@ -478,7 +544,7 @@ for a in {0000..9999}; do
 done > passwd.txt
 ```
 
-Ejecutar:
+Se ejecuta:
 
 ```bash
 chmod +x scb.sh
@@ -486,16 +552,18 @@ chmod +x scb.sh
 cat passwd.txt | nc localhost 30002
 ```
 
-📖 Referencia: https://en.wikipedia.org/wiki/Brute-force_attack
+📖 **Referencia:** https://en.wikipedia.org/wiki/Brute-force_attack
 
 </details>
 
 <details>
 <summary><strong>Nivel 25 → 26</strong></summary>
 
-**Objetivo:** acceder al usuario `bandit26`, cuyo shell impide una sesión interactiva normal.
+**🎯 Objetivo**
 
-Inspeccionar la configuración:
+Acceder al usuario `bandit26`, cuyo shell impide una sesión interactiva normal.
+
+Se inspecciona la configuración.
 
 ```bash
 cat /etc/passwd | grep bandit26
@@ -503,13 +571,13 @@ cat /usr/bin/showtext
 cat bandit26.sshkey
 ```
 
-Conectarse utilizando la llave privada:
+Se conecta utilizando la llave privada.
 
 ```bash
 ssh -i bandit26.sshkey bandit26@bandit.labs.overthewire.org -p 2220
 ```
 
-> **Nota:** fue necesario reducir el tamaño de la ventana del terminal para que apareciera el editor `more`.
+Nota: fue necesario reducir el tamaño de la ventana del terminal para que apareciera el editor `more`.
 
 Dentro de `more`:
 
@@ -532,28 +600,32 @@ Finalmente:
 ./bandit27-do cat /etc/bandit_pass/bandit27
 ```
 
-📖 Referencia: https://linuxcommand.org/lc3_man_pages/more1.html · https://vimhelp.org/
+📖 **Referencia:** https://linuxcommand.org/lc3_man_pages/more1.html · https://vimhelp.org/
 
 </details>
 
 <details>
 <summary><strong>Nivel 26 → 27</strong></summary>
 
-**Objetivo:** utilizar el binario con privilegios `bandit27-do` para leer la contraseña del siguiente usuario.
+**🎯 Objetivo**
+
+Utilizar el binario con privilegios `bandit27-do` para leer la contraseña del siguiente usuario.
 
 ```bash
 ./bandit27-do id
 ./bandit27-do cat /etc/bandit_pass/bandit27
 ```
 
-📖 Referencia: https://en.wikipedia.org/wiki/Setuid
+📖 **Referencia:** https://en.wikipedia.org/wiki/Setuid
 
 </details>
 
 <details>
 <summary><strong>Nivel 27 → 28</strong></summary>
 
-**Objetivo:** clonar un repositorio Git privado y encontrar la contraseña almacenada en el archivo `README`.
+**🎯 Objetivo**
+
+Clonar un repositorio Git privado y encontrar la contraseña almacenada en el archivo `README`.
 
 ```bash
 git clone ssh://bandit27-git@bandit.labs.overthewire.org:2220/home/bandit27-git/repo
@@ -561,14 +633,16 @@ cd repo
 cat README
 ```
 
-📖 Referencia: https://git-scm.com/docs/git-clone
+📖 **Referencia:** https://git-scm.com/docs/git-clone
 
 </details>
 
 <details>
 <summary><strong>Nivel 28 → 29</strong></summary>
 
-**Objetivo:** revisar el historial del repositorio para recuperar información eliminada en un commit anterior.
+**🎯 Objetivo**
+
+Revisar el historial del repositorio para recuperar información eliminada en un commit anterior.
 
 ```bash
 rm -rf repo
@@ -578,14 +652,16 @@ git log
 git show e2e1de5396037bafb23e9bb37c12ebea9b911cfd
 ```
 
-📖 Referencia: https://git-scm.com/docs/git-show
+📖 **Referencia:** https://git-scm.com/docs/git-show
 
 </details>
 
-<details>
+<details open>
 <summary><strong>Nivel 29 → 30</strong></summary>
 
-**Objetivo:** explorar las ramas remotas del repositorio para encontrar una contraseña almacenada fuera de la rama principal.
+**🎯 Objetivo**
+
+Explorar las ramas remotas del repositorio para encontrar una contraseña almacenada fuera de la rama principal.
 
 ```bash
 rm -rf repo
@@ -595,18 +671,9 @@ git branch -r
 git show origin/dev
 ```
 
-📖 Referencia: https://git-scm.com/docs/git-branch
+📖 **Referencia:** https://git-scm.com/docs/git-branch
 
 </details>
-
----
-
-## 🚀 Cómo continuar
-
-1. Conectarse por SSH al nivel correspondiente.
-2. Ejecutar el comando documentado en la tabla o en el detalle del nivel.
-3. Copiar la contraseña obtenida y usarla para entrar al nivel siguiente.
-4. Actualizar este README con el nuevo comando y la nueva contraseña.
 
 ---
 
@@ -623,3 +690,17 @@ git show origin/dev
 - Puertos e IP: https://computer.howstuffworks.com/web-server5.htm · https://computer.howstuffworks.com/web-server8.htm
 - SSL/TLS: https://en.wikipedia.org/wiki/Transport_Layer_Security
 - OpenSSL Cookbook: https://www.feistyduck.com/library/openssl-cookbook/online/testing-with-openssl/index.html
+- Setuid: https://en.wikipedia.org/wiki/Setuid
+- Cron: https://en.wikipedia.org/wiki/Cron
+- MD5: https://en.wikipedia.org/wiki/MD5
+- Netcat: https://en.wikipedia.org/wiki/Netcat
+- Fuerza bruta: https://en.wikipedia.org/wiki/Brute-force_attack
+- Nmap: https://nmap.org/
+- OpenSSL s_client: https://www.openssl.org/docs/manmaster/man1/openssl-s_client.html
+- diff: https://man7.org/linux/man-pages/man1/diff.1.html
+- Bash manual: https://www.gnu.org/software/bash/manual/bash.html
+- more: https://linuxcommand.org/lc3_man_pages/more1.html
+- Vim: https://vimhelp.org/
+- Git clone: https://git-scm.com/docs/git-clone
+- Git show: https://git-scm.com/docs/git-show
+- Git branch: https://git-scm.com/docs/git-branch
